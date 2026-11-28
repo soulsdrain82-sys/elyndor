@@ -1,0 +1,109 @@
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엘린도르 서장</title>
+<script>window.ELY_RELEASE = true; try { if (localStorage.getItem("ely.owner") === "1") { window.ELY_RELEASE = false; window.ELY_OWNER = true; } } catch (e) {}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1217">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="엘린도르">
+<meta name="description" content="엘린도르 서장 · 백지의 아이">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Alfa+Slab+One&family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="app.css?v=123">
+<div class="wrap">
+  <h1 class="sr-only">엘린도르 서장 · 제1장 소금늪 섬, 제2장 등불 군도</h1>
+
+  <div class="viewport" id="vp">
+    <div class="stage" id="stage">
+      <div class="layer" id="bgs"></div>
+      <div class="layer" id="scene"></div>
+      <div class="vn" id="vn" hidden>
+        <div class="portrait l" id="portL"><img alt=""></div>
+        <div class="portrait r" id="portR"><img alt=""></div>
+        <div class="dlg" id="dlg"><div class="who" id="who" hidden></div><p id="line"></p><div class="next" id="nextmark" hidden></div></div>
+      </div>
+      <button class="btn skip" id="skipBtn" type="button" hidden>장면 넘기기</button>
+      <div class="codexhud" id="codexHud" hidden role="button" tabindex="0" aria-label="백지 코덱스 열기"><i></i><span id="codexHudText">백지 코덱스</span></div>
+      <div class="codexpanel" id="codexPanel" hidden></div>
+
+    </div>
+  </div>
+  <!-- 타이틀: 화면 가득(UI 사양 v2 8-5). 로고 · 이어하기(js/save.js가 넣는다) · 처음부터 · 설정만. 개발 메뉴는 js/devmenu.js(?dev=1 또는 로고 5번 탭) -->
+  <div class="title" id="title">
+    <div class="tt-art" aria-hidden="true"></div><!-- 타이틀 배경 그림 자리: css/shell.css의 --tt-keyart 한 줄만 바꾸면 된다 -->
+    <div class="tt-logo" id="ttLogo">
+      <div class="codex" aria-hidden="true"></div>
+      <div class="eyebrow">ELYNDOR</div>
+      <h2>엘린도르</h2>
+      <div class="sub">서장 · 백지의 아이</div>
+    </div>
+    <div class="btns">
+      <button class="btn big primary" id="startBtn" type="button">처음부터</button>
+    </div>
+    <button class="tt-gear" id="ttGear" type="button" aria-label="설정"></button>
+  </div>
+
+</div>
+
+<!-- 스크립트 순서가 곧 로드 순서다 (일반 스크립트, 최상위 이름은 파일끼리 공유). 새 파일은 의존하는 파일 뒤에 넣는다. -->
+<script>var ELY_ANIM_LAZY={"v":"123","packs":{"agnes":"anim/pk_agnes.js","asher":"anim/pk_asher.js","bram":"anim/pk_bram.js","bruno":"anim/pk_bruno.js","cassia":"anim/pk_cassia.js","celine":"anim/pk_celine.js","conrad":"anim/pk_conrad.js","cora":"anim/pk_cora.js","dana":"anim/pk_dana.js","dorothea":"anim/pk_dorothea.js","elsie":"anim/pk_elsie.js","evelyn":"anim/pk_evelyn.js","hamish":"anim/pk_hamish.js","isolde":"anim/pk_isolde.js","kaius":"anim/pk_kaius.js","ketil":"anim/pk_ketil.js","lucius":"anim/pk_lucius.js","magda":"anim/pk_magda.js","mariel":"anim/pk_mariel.js","mason":"anim/pk_mason.js","molly":"anim/pk_molly.js","niall":"anim/pk_niall.js","octavian":"anim/pk_octavian.js","osric":"anim/pk_osric.js","phineas":"anim/pk_phineas.js","pip":"anim/pk_pip.js","rowan":"anim/pk_rowan.js","silas":"anim/pk_silas.js","theo":"anim/pk_theo.js","wren":"anim/pk_wren.js","wynn":"anim/pk_wynn.js","konrad":"anim/pk_conrad.js"}};</script>
+<script src="anim/pk_common.js?v=123"></script>
+<script src="app.js?v=123"></script>
+<!-- 서비스 워커 등록 + '새 버전이 있어요' 안내 (tools/build_release.py 가 dist/index.html 에만 넣는다. Artifact 게시본·로컬 개발판에는 없다) -->
+<script>
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  var h = location.hostname, ok = location.protocol === "https:" || h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+  if (!ok) return;
+  var shown = false, wantReload = false;
+  function banner(reg) {
+    if (shown) return; shown = true; // 안내는 이 접속에서 한 번만
+    var b = document.createElement("div");
+    b.setAttribute("role", "status");
+    b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:14px;background:var(--raised,#1f2a34);color:var(--paper,#e9e6df);border:1px solid var(--gold,#c9a24a);box-shadow:0 8px 24px rgba(0,0,0,.5);font:500 14px var(--ui,'Noto Sans KR',sans-serif);box-sizing:border-box";
+    var t = document.createElement("span"); t.textContent = "새 버전이 있어요"; t.style.cssText = "word-break:keep-all";
+    var go = document.createElement("button"); go.type = "button"; go.textContent = "새로고침";
+    go.style.cssText = "min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:10px;background:var(--gold,#c9a24a);color:var(--night,#0d1217);font:700 14px var(--ui,sans-serif);cursor:pointer";
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "닫기"; x.setAttribute("aria-label", "안내 닫기");
+    x.style.cssText = "min-height:44px;min-width:44px;padding:0 10px;border:0;background:transparent;color:var(--muted,#9aa3ad);font:500 13px var(--ui,sans-serif);cursor:pointer";
+    go.onclick = function () { wantReload = true; go.disabled = true; go.textContent = "여는 중…"; if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); else location.reload(); };
+    x.onclick = function () { b.remove(); };
+    b.appendChild(t); b.appendChild(go); b.appendChild(x); document.body.appendChild(b);
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", function () { if (wantReload) location.reload(); }); // 첫 설치의 claim 은 새로고침하지 않는다
+  // 그림 미리 받기: 첫 화면을 다 그린 뒤(load 2초 뒤, 한가할 때) 서장·1장 → 나머지 차례로 24장씩. 데이터 절약 모드·느린 망(2g)에서는 서장·1장까지만 받고 나머지는 볼 때 받는다
+  var W = { scope: "first", skip: [], got: 0, had: 0, total: 0, t0: 0 }, nc = navigator.connection || {};
+  var light = !!nc.saveData || /(^|-)2g$/.test(nc.effectiveType || "");
+  function ask() { if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "WARM", scope: W.scope, max: 24, skip: W.skip }); }
+  navigator.serviceWorker.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.type !== "WARM_PART" || d.scope !== W.scope) return;
+    W.got += d.got; W.total = d.total; if (d.failed.length) W.skip = W.skip.concat(d.failed);
+    if (d.left > 0) { ask(); return; }
+    if (W.scope === "first" && !light) { window.__elyndorWarmFirst = { total: d.total, ms: Date.now() - W.t0 }; W.scope = "all"; ask(); return; }
+    window.__elyndorWarm = { type: "WARM_DONE", scope: W.scope, total: d.total, fetched: W.got, fail: W.skip.length, ms: Date.now() - W.t0, version: d.version };
+  });
+  function startWarm() { if (W.t0) return; W.t0 = Date.now(); ask(); }
+  function later(fn) { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 3000 }); else fn(); }, 2000); }
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("service-worker.js", { updateViaCache: "none" }).then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) banner(reg);
+      reg.addEventListener("updatefound", function () {
+        var w = reg.installing; if (!w) return;
+        w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) banner(reg); });
+      });
+      navigator.serviceWorker.ready.then(function () { // 첫 방문은 clients.claim 뒤에야 controller 가 생긴다
+        if (navigator.serviceWorker.controller) later(startWarm);
+        else navigator.serviceWorker.addEventListener("controllerchange", function () { later(startWarm); }, { once: true });
+      });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reg.update().catch(function () {}); });
+    }).catch(function () { /* 등록이 막혀도(사생활 보호 모드 등) 게임은 그대로 돈다 */ });
+  });
+})();
+</script>

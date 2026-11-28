@@ -1,0 +1,49 @@
+{
+ "version": "123",
+ "cache": "elyndor-v123-4353d7",
+ "hash": "4353d7",
+ "files": 695,
+ "images": 649,
+ "voice": {
+  "files": 36,
+  "bytes": 68276045,
+  "warm": false
+ },
+ "bytes": 137784714,
+ "themeColor": "#0d1217",
+ "absolutePaths": [],
+ "prologueOnly": true,
+ "bgFirst": [
+  "dream",
+  "room",
+  "lighthouse"
+ ],
+ "bgPreloadPatched": true,
+ "minified": true,
+ "keptChunks": [],
+ "recompressed": {
+  "files": 0,
+  "before": 0,
+  "after": 0
+ },
+ "firstVisit": {
+  "files": 13,
+  "bytes": 1973713
+ },
+ "warm": {
+  "files": 649,
+  "bytes": 64553480,
+  "ch1Files": 160,
+  "ch1Bytes": 16463494
+ },
+ "code": {
+  "raw": {
+   "app.js": 4352906,
+   "app.css": 409564
+  },
+  "gzip": {
+   "app.js": 1289837,
+   "app.css": 73230
+  }
+ }
+}
