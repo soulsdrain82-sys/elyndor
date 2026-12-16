@@ -1485,6 +1485,15 @@ background: radial-gradient(closest-side, #0d1636 0 42%, #2748a0 66%, rgba(74,11
 .vfx-proj.harpoon { width: 56px; height: 3px; margin: -1.5px 0 0 -28px; background: linear-gradient(90deg, rgba(120,130,150,0), #8d97a8 25%, #d5dbe6); }
 .vfx-proj.harpoon::after { content: ""; position: absolute; right: -7px; top: -4px; border-left: 11px solid #eef2f8; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; }
 .vfx-proj.ink { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #d6eaff, #3a5fb0 55%, #14224a); box-shadow: 0 0 12px var(--g); }
+.vfx-proj.bolt { width: 22px; height: 3px; margin: -1.5px 0 0 -11px; background: linear-gradient(90deg, #8a6a45, #e8dcc0); }
+.vfx-proj.bolt::after { content: ""; position: absolute; right: -5px; top: -2px; border-left: 7px solid #fff; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
+.vfx-proj.clip::before { content: ""; position: absolute; right: 50%; top: 50%; width: var(--tl, 0px); height: 2px; margin-top: -1px; border-radius: 1px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95)); }
+.vfx-proj.clip.shot { width: 14px; margin: -1px 0 0 -7px; }
+.vfx-mstar { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; z-index: 997; background: #fff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); filter: drop-shadow(0 0 5px rgba(255,255,255,.9)); animation: vfxmstar .22s ease-out forwards; }
+@keyframes vfxmstar { 0% { transform: scale(.4); opacity: 1; } 45% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+:root.reduce-motion .vfx-mstar { animation-duration: .01s !important; }
+@media (prefers-reduced-motion: reduce) { .vfx-mstar { animation-duration: .01s !important; } }
+html.saver .vfx-proj.clip, html.saver .vfx-mstar { filter: none; }
 .vfx-muzzle { position: absolute; width: 22px; height: 8px; margin: -4px 0 0 -4px; transform-origin: 0 50%; border-radius: 4px; background: linear-gradient(90deg, var(--c1), transparent); pointer-events: none; z-index: 997; animation: vfxmuzzle .18s ease-out forwards; }
 @keyframes vfxmuzzle { 0% { transform: rotate(var(--ang)) scaleX(.3); opacity: 1; } 100% { transform: rotate(var(--ang)) scaleX(1.2); opacity: 0; } }
 .vfx-circle { position: absolute; pointer-events: none; z-index: 94; transform: scaleY(.5); }
