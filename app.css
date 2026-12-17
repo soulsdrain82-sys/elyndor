@@ -2849,8 +2849,9 @@ background: var(--night);
 text-align: center; color: var(--paper); font-family: var(--ui);
 }
 @media (orientation: portrait) { #title.title { --tt-keyart: url("title_keyart.webp"); } }
+@media (orientation: landscape) and (max-height: 520px) { #title.title { --tt-y: 8%; } }
 #title .tt-art { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-background: linear-gradient(rgba(8, 12, 16, .55), rgba(8, 12, 16, .12) 34%, rgba(8, 12, 16, .5) 62%, rgba(8, 12, 16, .96) 88%), var(--tt-keyart) 50% 40% / cover no-repeat, var(--night); }
+background: linear-gradient(rgba(8, 12, 16, .55), rgba(8, 12, 16, .12) 34%, rgba(8, 12, 16, .5) 62%, rgba(8, 12, 16, .96) 88%), var(--tt-keyart) 50% var(--tt-y, 40%) / cover no-repeat, var(--night); }
 #title .tt-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 46% at 50% 30%, rgba(6, 9, 12, .5), transparent 70%); }
 #title > .tt-logo, #title > .btns { position: relative; z-index: 2; }
 #title > .tt-gear { z-index: 3; }
