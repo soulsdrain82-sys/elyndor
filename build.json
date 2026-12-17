@@ -1,7 +1,7 @@
 {
- "version": "128",
- "cache": "elyndor-v128-39aef5",
- "hash": "39aef5",
+ "version": "129",
+ "cache": "elyndor-v129-fbb2d6",
+ "hash": "fbb2d6",
  "files": 690,
  "images": 644,
  "voice": {
@@ -9,7 +9,7 @@
   "bytes": 68276045,
   "warm": false
  },
- "bytes": 145186876,
+ "bytes": 145189560,
  "themeColor": "#0d1217",
  "absolutePaths": [],
  "prologueOnly": true,
@@ -28,7 +28,7 @@
  },
  "firstVisit": {
   "files": 13,
-  "bytes": 2165522
+  "bytes": 2166310
  },
  "warm": {
   "files": 644,
@@ -38,12 +38,12 @@
  },
  "code": {
   "raw": {
-   "app.js": 4356937,
-   "app.css": 410989
+   "app.js": 4358316,
+   "app.css": 412294
   },
   "gzip": {
-   "app.js": 1291246,
-   "app.css": 73479
+   "app.js": 1291854,
+   "app.css": 73658
   }
  }
 }

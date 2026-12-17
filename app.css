@@ -2914,6 +2914,14 @@ clip-path: polygon(0 8%, 22% 0, 48% 6%, 76% 0, 100% 10%, 94% 40%, 100% 72%, 90% 
 :root.reduce-motion #title .btns .btn { transition: none; }
 :root:not(.dvm-show) .gc-testbox, :root:not(.dvm-show) .ct-test, :root:not(.dvm-show) .dvm-only { display: none !important; }
 #dvmHold { display: none !important; }
+.dvm-own { position: fixed; inset: 0; z-index: 3200; display: grid; place-items: start center; padding: calc(18vh + var(--safe-t)) 16px 16px; background: rgba(5, 8, 11, .78); color: var(--paper); }
+.dvm-own form { width: min(360px, 100%); box-sizing: border-box; display: grid; gap: 12px; padding: 20px 16px 16px; border-radius: var(--r-card); background: var(--ui-page); box-shadow: var(--frame), 0 10px 24px rgba(0, 0, 0, .5); }
+.dvm-own label { font: 700 16px var(--ui); text-align: center; }
+.dvm-own input { width: 100%; min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--edge); border-radius: var(--r-btn); background: var(--night); color: var(--paper); font: 700 18px var(--ui); letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.dvm-own p { margin: 0; min-height: 20px; font: 500 14px/1.4 var(--ui); text-align: center; color: #f0a08f; word-break: keep-all; }
+.dvm-own form > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dvm-own button { min-height: 48px; border: 1px solid var(--edge); border-radius: var(--r-btn); background: var(--raised); color: var(--paper); font: 700 16px var(--ui); cursor: pointer; }
+.dvm-own button.go { border: 0; background: linear-gradient(var(--gold-hi), var(--gold)); color: var(--night); }
 .dvm-chip { position: fixed; right: calc(8px + var(--safe-r)); bottom: calc(84px + var(--safe-b)); z-index: 3000; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px dashed rgba(233, 230, 223, .45); border-radius: 50%; background: rgba(13, 18, 23, .55); color: var(--paper); opacity: .7; cursor: pointer; }
 .dvm-chip:hover, .dvm-chip:focus-visible { opacity: 1; }
 .dvm-sheet { position: fixed; inset: 0; z-index: 3100; display: grid; place-items: center; padding: 16px; background: rgba(5, 8, 11, .72); color: var(--paper); font-family: var(--ui); }
